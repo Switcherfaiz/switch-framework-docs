@@ -2,6 +2,9 @@
 
 Animations in Switch Framework are built with standard CSS: `@keyframes`, `transition`, and `animation`. No special library needed. You control visibility and animation state by toggling classes or inline styles – and our **state functions** (`updateState`, `subscribeState`) make those values reactive.
 
+> [!NOTE]
+> Next we will slim this the same way as [[Event props|docs/data-flow/events]]: declare the animation in one place, keep the class boilerplate small. Screen presets below stay valid.
+
 ### Screen transitions (opt-in)
 
 Tabs and stacks **do not animate** when a screen is shown or hidden. Omit the fields, or set them to `'none'`, and the next screen just appears.

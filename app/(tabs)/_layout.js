@@ -64,6 +64,8 @@ import { SwDocsComponentsScreen } from './screens/components.js';
 import { SwDocsComponentsFlatListScreen } from './screens/components-flatlist.js';
 import { SwDocsComponentsScrollViewScreen } from './screens/components-scrollview.js';
 import { SwDocsComponentsModalScreen } from './screens/components-modal.js';
+import { SwDocsComponentsButtonScreen } from './screens/components-button.js';
+import { SwDocsComponentsInputScreen } from './screens/components-input.js';
 import { SwDocsComponentsElectronTitleBarScreen } from './screens/components-electron-titlebar.js';
 import { SwDocsThemingScreen } from './screens/theming.js';
 import { SwDocsAnimationsScreen } from './screens/animations.js';
@@ -76,6 +78,7 @@ import { SwDocsLayoutsScreen } from './screens/layouts.js';
 import { SwDocsInstallationDesktopScreen } from './screens/installation/desktop.js';
 import { SwDocsHooksScreen } from './screens/hooks.js';
 import { SwDocsDataFlowPropsScreen } from './screens/data-flow/props.js';
+import { SwDocsDataFlowEventsScreen } from './screens/data-flow/events.js';
 import { SwDocsExternalDependenciesScreen } from './screens/external-dependencies.js';
 import { SwDocsExternalDependenciesCreatingScreen } from './screens/external-dependencies/creating.js';
 import { SwDocsExternalDependenciesPackageJsonScreen } from './screens/external-dependencies/package-json.js';
@@ -108,9 +111,12 @@ registerComponents([
   SwDocsComponentsFlatListScreen,
   SwDocsComponentsScrollViewScreen,
   SwDocsComponentsModalScreen,
+  SwDocsComponentsButtonScreen,
+  SwDocsComponentsInputScreen,
   SwDocsComponentsElectronTitleBarScreen,
   SwDocsHooksScreen,
   SwDocsDataFlowPropsScreen,
+  SwDocsDataFlowEventsScreen,
   SwDocsExternalDependenciesScreen,
   SwDocsExternalDependenciesCreatingScreen,
   SwDocsExternalDependenciesPackageJsonScreen,
@@ -164,9 +170,12 @@ export class SwTabsLayout extends TabLayout {
     SwDocsComponentsFlatListScreen,
     SwDocsComponentsScrollViewScreen,
     SwDocsComponentsModalScreen,
+    SwDocsComponentsButtonScreen,
+    SwDocsComponentsInputScreen,
     SwDocsComponentsElectronTitleBarScreen,
     SwDocsHooksScreen,
     SwDocsDataFlowPropsScreen,
+  SwDocsDataFlowEventsScreen,
     SwDocsExternalDependenciesScreen,
     SwDocsExternalDependenciesCreatingScreen,
     SwDocsExternalDependenciesPackageJsonScreen,

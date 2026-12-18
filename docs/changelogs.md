@@ -3,6 +3,32 @@
 Release notes and version history for Switch Framework. Each version includes new features, improvements, and bug fixes.
 
 
+## v0.3.1 – December 17, 2026
+
+**Function props**
+
+- [[Props|docs/data-flow/props]] — `createProps({ onClick: () => this.save() })` keeps the same `data=""` API. Functions are stored in a same-tab token bag and restored on **that** custom-element instance in `getProps()`. JSON-only values are unchanged. Tokens are released after hydrate so the bag cannot grow across remounts.
+- Three tags of the same class are three instances — each `onClick` is independent. Use an arrow when you need the parent’s `this`.
+- State-key callbacks (`onChangeState` + `getState`) still work. Prefer function props for in-session SPA handlers. SSR HTML dumps cannot revive tokens (different JS heap).
+
+**Reserved events and publishing**
+
+- [[Event props|docs/data-flow/events]] — **every** `SwitchComponent` accepts host events (`onClick`, `onPress`, `onDoubleClick`, `onRightClick`, `onLongPress`, `onFocus`, `onBlur`, `onChange`, `onInput`, `onChangeText`, `onSubmit`, `onKeyDown`). Pass the function in `createProps`; no class method required. A subclass method runs first (widget), then the prop (state). Unused names are not bound.
+- `static eventProps` on a subclass overrides the selector (Input `onKeyDown` → `#field`) or adds media names. `onMount` / `onDestroy` / `onState` are not event props.
+- Inner native nodes still use `this.listener('.like-btn', 'click', …)` or a child tag with its own `onClick`.
+
+**Built-ins (extend like FlatList)**
+
+- [[Button|docs/components/button]] — `Pressable` (`<sw-pressable>`) is the click wrap + `<slot>` (like `sw-link`). `SwButton` extends it (filled pill, `.sw-button`). `Button` is an alias of `SwButton`. App widgets (e.g. `TwActionButton`) extend `Pressable`.
+- [[Input|docs/components/input]] — class **`Input`**, tag **`<sw-input>`** (`SwInput` alias). Inner `.sw-input-field`. Value is **text**. `renderChild()` is chrome beside the field. `multiline` / `disabled` / `rows` resolve like FlatList. `valueState` is a key string.
+
+**Fixes / internals**
+
+- Props sameness for ingest uses the encoded `data` string so new callbacks are not hidden by `JSON.stringify`.
+- `VERSION` is `0.3.1`.
+
+---
+
 ## v0.3.0 – September 30, 2026
 
 **Nested layouts**

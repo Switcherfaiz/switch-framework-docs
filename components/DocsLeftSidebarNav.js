@@ -15,9 +15,9 @@ export class DocsLeftSidebarNav extends SwitchComponent {
       'quick-start': ['docs/introduction', 'docs/tutorial/reactive-button', 'docs/thinking', 'docs/goals'],
       installation: ['docs/cli', 'docs/installation/web', 'docs/installation/desktop'],
       'app-structure': ['docs/folder-structure', 'docs/layouts', 'docs/router', 'docs/state', 'docs/theming', 'docs/animations', 'docs/switch-framework-icons'],
-      'data-flow': ['docs/data-flow/props'],
+      'data-flow': ['docs/data-flow/props', 'docs/data-flow/events'],
       'external-dependencies': ['docs/external-dependencies', 'docs/external-dependencies/creating', 'docs/external-dependencies/package-json', 'docs/external-dependencies/switch-framework-doctor'],
-      components: ['docs/components', 'docs/components/flatlist', 'docs/components/scrollview', 'docs/components/modal', 'docs/components/electron-titlebar', 'docs/hooks'],
+      components: ['docs/components', 'docs/components/button', 'docs/components/input', 'docs/components/flatlist', 'docs/components/scrollview', 'docs/components/modal', 'docs/components/electron-titlebar', 'docs/hooks'],
       backend: [
         'docs/server/introduction',
         'docs/server/web',
@@ -176,7 +176,8 @@ export class DocsLeftSidebarNav extends SwitchComponent {
             expandable: true,
             key: 'data-flow',
             children: [
-              { label: 'Props', to: 'docs/data-flow/props' }
+              { label: 'Props', to: 'docs/data-flow/props' },
+              { label: 'Event props', to: 'docs/data-flow/events' }
             ]
           },
           {
@@ -201,6 +202,8 @@ export class DocsLeftSidebarNav extends SwitchComponent {
             key: 'components',
             children: [
               { label: 'Component Setup', to: 'docs/components' },
+              { label: 'Button', to: 'docs/components/button' },
+              { label: 'Input', to: 'docs/components/input' },
               { label: 'Flatlists', to: 'docs/components/flatlist' },
               { label: 'ScrollView', to: 'docs/components/scrollview' },
               { label: 'Modal', to: 'docs/components/modal' },

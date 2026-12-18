@@ -3,7 +3,23 @@
 **FlatList** is a performant list component inspired by React Native's FlatList. It provides efficient rendering of scrollable lists with built-in support for infinite scrolling, grid layouts, pull-to-refresh, and state-driven updates.
 
 > [!NOTE]
-> **Key Concept:** FlatList extends `ScrollView`. Data and loading **patch in place** (`onState` + `insertAdjacentHTML`) — the list host does not remount. Point it at your keys with **`static dataState`** / **`static loadingState`**, or pass the same names (or plain values) through **`createProps`**. Call **`super.onMount()`** in subclasses. Scroll APIs live on **`useRef(this)`**. For masonry or mixed inner layout, use [[ScrollView|docs/components/scrollview]] instead of forcing `horizontal`.
+> **Key Concept:** FlatList extends `ScrollView`. Data and loading **patch in place** (`onState` + `insertAdjacentHTML`) — the list host does not remount. Point it at your keys with **`static dataState`** / **`static loadingState`**, or pass the same names (or plain values) through **`createProps`**. Call **`super.onMount()`** in subclasses. Scroll APIs live on **`useRef(this)`**. For masonry or mixed inner layout, use [[ScrollView|docs/components/scrollview]] instead of forcing `horizontal`. Host [[event props|docs/data-flow/events]] (`onClick`, …) work on the list host too. `onEndReached` / `onScroll` / `onRefresh` stay list methods — they are not host clicks.
+
+Check if pin card still imports unused getState in index for save - still used in render.
+
+Verify SwitchComponent static eventProps - assigning DEFAULT_EVENT_PROPS which is same object as RESERVED. Subclass SwInput.eventProps replaces the whole static on SwInput, collectPublished walks SwInput then SwitchComponent so Input's onKeyDown overrides, SwitchComponent's onClick still merged. Good.
+
+SwButton doesn't set eventProps so inherits SwitchComponent.eventProps via collectPublished walking constructor chain - SwButton.eventProps is undefined, SwitchComponent.eventProps is DEFAULT. Good.
+
+Double-check collectPublished uses constructor.eventProps not prototype.
+
+TwCommentField onKeyDown + fire also calls prop onKeyDown. Enter also calls onSubmit prop. Good.
+
+If disabled on host, fire returns early. TwCommentField disabled posting - getProps().disabled. Good.
+
+Export DEFAULT_EVENT_PROPS from index.js? Optional for docs. Skip.
+
+Docs layout register - list _layout.js in docs.
 
 ### Default states
 

@@ -2,11 +2,11 @@
 
 All screens and UI components extend **SwitchComponent**. It provides shadow DOM, a render lifecycle, and `useEffect` for reactive updates. No `customElements.define` needed – use `registerComponents([...])` in your layout and the framework auto-registers classes with a static `tag`.
 
-**Built-in components:** [[FlatList|docs/components/flatlist]] for row lists, [[ScrollView|docs/components/scrollview]] for a viewport that can host masonry or mixed content without remounting on load-more, [[Modal|docs/components/modal]] for overlays. Nest a Modal tag anywhere — the framework lifts it onto the `.popups` layer so it paints on top.
+**Built-in components:** [[Button|docs/components/button]] (`Pressable` / `<sw-pressable>` + slot; `SwButton` pill) and [[Input|docs/components/input]] (`class Input`, tag `<sw-input>`, `.sw-input-field`) — `import { Pressable, SwButton, Input } from 'switch-framework'`, extend like FlatList. Host [[event props|docs/data-flow/events]] are on every `SwitchComponent`. [[FlatList|docs/components/flatlist]] for row lists, [[ScrollView|docs/components/scrollview]] for a viewport that can host masonry or mixed content without remounting on load-more, [[Modal|docs/components/modal]] for overlays. Nest a Modal tag anywhere — the framework lifts it onto the `.popups` layer so it paints on top.
 
 ### Writing a component
 
-Override `render()` and optionally `styleSheet()`. Use `onMount()` for lifecycle logic with `this.listener()` for events, and `static { this.useState('key'); }` for reactive updates.
+Override `render()` and optionally `styleSheet()`. Host clicks use `createProps({ onClick })` — see [[Event props|docs/data-flow/events]]. Use `this.listener()` only for inner native nodes. `static { this.useState('key'); }` or `onState` for reactive updates.
 
 ```javascript title:Basic component
 import { SwitchComponent } from 'switch-framework';
@@ -14,8 +14,8 @@ import { SwitchComponent } from 'switch-framework';
 export class MyButton extends SwitchComponent {
   static tag = 'sw-my-button';
 
-  onMount() {
-    this.listener('.btn', 'click', () => console.log('Clicked!'));
+  onClick() {
+    console.log('Clicked!');
   }
 
   render() {
@@ -79,7 +79,7 @@ export class MyScreen extends SwitchComponent {
 
 ### Props with createProps and getProps
 
-Pass props to a child component by encoding them into its `data` attribute with `createProps(props)`. The child reads them with `this.getProps()` – the framework handles decoding and caching internally. Props must be JSON-safe: plain values, arrays, objects, and state-key strings. For the full guide including the `createProps` API reference and callback patterns, see [[Props|docs/data-flow/props]].
+Pass props to a child component by encoding them into its `data` attribute with `createProps(props)`. The child reads them with `this.getProps()` – the framework handles decoding and caching internally. Values may be JSON-safe data **or functions** (0.3.1). Functions are restored on that custom-element instance; they are not stored in the HTML attribute. For the full guide, see [[Props|docs/data-flow/props]].
 
 ```javascript title:Parent passing props
 import { SwitchComponent, createState, createProps, getState } from 'switch-framework';
@@ -135,7 +135,9 @@ export class Dropdown extends SwitchComponent {
 }
 ```
 
-**Callbacks through state keys.** Functions cannot be JSON-encoded, so never put them in props – `createProps` warns and drops them. Instead the parent stores the callback in a state and passes the state-key string. Assign a callback with an updater (the outer arrow is the updater, the inner arrow is the stored callback):
+**Function callbacks.** Pass `onClick: () => this.save()` (or a published name such as `onPlay`) in `createProps`. The child instance receives the live function from `getProps()`. Reserved host names: `onClick` / `onPress`, `onChange`, `onChangeText`, `onInput`, `onFocus`, `onBlur`, `onSubmit`, `onRightClick`. Publish extra names with `static eventProps`. Other events stay `this.listener`.
+
+**Callbacks through state keys.** Older pattern: store the function in a state and pass the key. Assign a callback with an updater (the outer arrow is the updater, the inner arrow is the stored callback):
 
 ```javascript title:Storing a callback in state
 updateState('board-on-change', () => (value) => {
@@ -147,9 +149,9 @@ updateState('board-on-change', () => (value) => {
 
 **Rules for reusable components:**
 
-- Props carry JSON-safe values and state-key strings, never raw functions
-- The parent creates all required states before rendering the child
-- The child resolves callback states with `getState(key)` at action time, not at mount time
+- Props may include functions; they land on that instance via `getProps()`
+- Publish event names with `static eventProps`, or use reserved `onClick` / `onChangeText`
+- State-key callbacks remain valid for older children
 - Give each component instance uniquely namespaced state keys (e.g. `billing-country`, `shipping-country`)
 - Document every accepted prop and its state contract so others can reuse your component
 
