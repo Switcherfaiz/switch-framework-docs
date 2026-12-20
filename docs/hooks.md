@@ -42,22 +42,20 @@ These hooks cover most cases without global keys or `static {}` blocks.
 `useState(initialValue)` creates state that belongs only to this component instance. Calling the setter rerenders this component and no one else. **Not global** — other components cannot use `getState()` to read it.
 
 ```javascript title:components/Counter.js
-import { SwitchComponent, useState, registerComponent } from 'switch-framework';
+import { SwitchComponent, Pressable, createProps, useState, registerComponent } from 'switch-framework';
 
 export class Counter extends SwitchComponent {
   static tag = 'sw-counter';
 
-  onMount() {
-    this.listener('#inc', 'click', () => this._setCount((n) => n + 1));
-  }
-
   render() {
     const [count, setCount] = useState(0);
-    this._setCount = setCount;         // expose for onMount handlers
     return `
       <div class="card">
         <p class="count">${count}</p>
-        <button id="inc">Add one</button>
+        <sw-pressable data="${createProps({
+          title: 'Add one',
+          onClick: () => setCount((n) => n + 1)
+        })}"></sw-pressable>
       </div>
     `;
   }
@@ -67,7 +65,7 @@ registerComponent(Counter);
 
 **Rules:**
 - Call `useState` in the same order every render (same as React).
-- Store the setter on `this` so `onMount` handlers and async methods can use it.
+- The pressable `onClick` can call the setter from `render()`. Store the setter on `this` only when a later method needs it.
 - The setter accepts a value or an updater function: `setCount(n => n + 1)`.
 
 ---
@@ -326,7 +324,7 @@ Think of a state key as a **labeled box** in memory.
 When the box changes, anything subscribed to that key gets notified.
 
 ```javascript title:components/Counter.js
-import { SwitchComponent, createState, getState, updateState } from 'switch-framework';
+import { SwitchComponent, Pressable, createProps, createState, getState, updateState } from 'switch-framework';
 
 export class Counter extends SwitchComponent {
   static tag = 'sw-counter';
@@ -342,15 +340,21 @@ export class Counter extends SwitchComponent {
       <div class="card">
         <p class="label">Button clicks</p>
         <p class="count" id="count">${count}</p>
-        <button type="button" class="btn primary" id="inc">Add one</button>
+        <sw-pressable data="${createProps({
+          title: 'Add one',
+          onClick: () => updateState('counter', (n) => (n ?? 0) + 1),
+          styleSheet: `
+            .sw-pressable {
+              border-radius: 10px;
+              padding: 10px 18px;
+              font-weight: 700;
+              background: #4f46e5;
+              color: #fff;
+            }
+          `
+        })}"></sw-pressable>
       </div>
     `;
-  }
-
-  onMount() {
-    this.listener('#inc', 'click', () => {
-      updateState('counter', (n) => (n ?? 0) + 1);
-    });
   }
 
   styleSheet() {

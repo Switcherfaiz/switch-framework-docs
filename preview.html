@@ -6,6 +6,7 @@
   <title>Live Preview</title>
   <link rel="stylesheet" href="/assets/styles/styles.css">
   <link rel="stylesheet" href="/assets/icons/style.css">
+  <link rel="stylesheet" href="/switch-framework-icons/style.css">
   <script type="importmap">
   {
     "imports": {
@@ -13,7 +14,9 @@
       "switch-framework/": "/switch-framework/",
       "switch-framework/router": "/switch-framework-router/index.js",
       "switch-framework-router": "/switch-framework-router/index.js",
-      "switch-framework-router/": "/switch-framework-router/"
+      "switch-framework-router/": "/switch-framework-router/",
+      "switch-framework-icons": "/switch-framework-icons/index.js",
+      "switch-framework-icons/": "/switch-framework-icons/"
     }
   }
   </script>
@@ -23,10 +26,15 @@
       padding: 16px;
       min-height: 100vh;
       background: var(--page_background, #fff);
+      overflow-x: hidden;
+      max-width: 100%;
+      box-sizing: border-box;
     }
     #preview-root {
       width: 100%;
+      max-width: 100%;
       min-height: calc(100vh - 32px);
+      overflow-x: hidden;
     }
     .preview-error {
       color: #ef4444;
@@ -51,6 +59,33 @@
       try { window.parent?.postMessage?.({ type: 'live-preview-log', payload: msg }, '*'); } catch (_) {}
       _log.apply(console, args);
     };
+
+    window.addEventListener('error', (event) => {
+      const message = event?.message || event?.error?.message;
+      if (!message) return;
+      try {
+        window.parent?.postMessage?.({
+          type: 'live-preview-error',
+          title: 'Window error',
+          message,
+          stack: event?.error?.stack || '',
+          file: event?.filename || 'preview.html'
+        }, '*');
+      } catch (_) {}
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+      const reason = event?.reason;
+      const message = reason?.message || String(reason || 'Unhandled rejection');
+      try {
+        window.parent?.postMessage?.({
+          type: 'live-preview-error',
+          title: 'Unhandled rejection',
+          message,
+          stack: reason?.stack || '',
+          file: 'preview.html'
+        }, '*');
+      } catch (_) {}
+    });
 
     await loadGlobalIconSheetForPreview();
 

@@ -19,8 +19,9 @@ Release notes and version history for Switch Framework. Each version includes ne
 
 **Built-ins (extend like FlatList)**
 
-- [[Button|docs/components/button]] — `Pressable` (`<sw-pressable>`) is the click wrap + `<slot>` (like `sw-link`). `SwButton` extends it (filled pill, `.sw-button`). `Button` is an alias of `SwButton`. App widgets (e.g. `TwActionButton`) extend `Pressable`.
+- [[Button|docs/components/button]] — `Pressable` (`<sw-pressable>`) is the click wrap. Content is slot children, a `children` HTML prop, or title / label. Subclasses override `render()` and listener methods (`onClick`, `onPressIn`, …). `SwButton` extends it (filled pill, `.sw-button`). `Button` is an alias of `SwButton`.
 - [[Input|docs/components/input]] — class **`Input`**, tag **`<sw-input>`** (`SwInput` alias). Inner `.sw-input-field`. Value is **text**. `renderChild()` is chrome beside the field. `multiline` / `disabled` / `rows` resolve like FlatList. `valueState` is a key string.
+- [[Lazy loading|docs/lazy-loading]] — `<sw-lazy>` + `lazy(() => import('…'))`. The host shows a fallback, then mounts the module inside itself so sibling inputs keep their typed text.
 
 **Fixes / internals**
 

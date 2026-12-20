@@ -59,6 +59,7 @@ import { SwDocsInstallScreen } from './screens/installation/web.js';
 import { SwDocsQuickstartScreen } from './screens/quickstart.js';
 import { SwDocsCliScreen } from './screens/cli.js';
 import { SwDocsRouterScreen } from './screens/router.js';
+import { SwDocsLazyLoadingScreen } from './screens/lazy-loading.js';
 import { SwDocsStateScreen } from './screens/state.js';
 import { SwDocsComponentsScreen } from './screens/components.js';
 import { SwDocsComponentsFlatListScreen } from './screens/components-flatlist.js';
@@ -101,6 +102,7 @@ registerComponents([
   SwDocsQuickstartScreen,
   SwDocsCliScreen,
   SwDocsRouterScreen,
+  SwDocsLazyLoadingScreen,
   SwDocsFolderStructureScreen,
   SwDocsLayoutsScreen,
   SwDocsStateScreen,
@@ -160,6 +162,7 @@ export class SwTabsLayout extends TabLayout {
     SwDocsQuickstartScreen,
     SwDocsCliScreen,
     SwDocsRouterScreen,
+    SwDocsLazyLoadingScreen,
     SwDocsFolderStructureScreen,
     SwDocsLayoutsScreen,
     SwDocsStateScreen,

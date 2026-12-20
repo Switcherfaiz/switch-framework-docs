@@ -1,0 +1,9 @@
+/* Fira Code OFL 1.1 — bundled locally so docs work offline */
+@font-face {
+  font-family: 'Fira Code';
+  src: url('/assets/fonts/FiraCode-VF.woff2') format('woff2-variations'),
+       url('/assets/fonts/FiraCode-VF.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}

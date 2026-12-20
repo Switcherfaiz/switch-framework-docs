@@ -53,12 +53,17 @@ export function languageLabel(lang) {
   return CODE_LANGUAGE_OPTIONS.find((o) => o.value === lang)?.label || lang;
 }
 
+const LIVE_BASES = 'SwitchComponent|FlatList|ScrollView|Modal|Pressable|SwPressable|SwButton|Button|Input|SwInput';
+
 /** Switch components run in /preview.html; everything else runs in a srcdoc iframe. */
 export function isLiveView(language, code, preview) {
   if (!SCRIPT_LANGS.has(String(language).toLowerCase())) return false;
   if (String(preview || '').toLowerCase() === 'liveview') return true;
   const src = String(code || '');
-  return /\bextends\s+(SwitchComponent|FlatList|ScrollView)\b/.test(src) && /\bstatic\s+tag\s*=/.test(src);
+  if (/\bextends\s+/.test(src) && new RegExp(`\\bextends\\s+(${LIVE_BASES})\\b`).test(src) && /\bstatic\s+tag\s*=/.test(src)) {
+    return true;
+  }
+  return /\bfrom\s+['"]switch-framework['"]/.test(src) && /\bstatic\s+tag\s*=/.test(src);
 }
 
 export function isRunnable(language, code, preview) {

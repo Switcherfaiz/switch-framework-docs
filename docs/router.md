@@ -112,7 +112,7 @@ Each screen needs its **own `static tag`**. If two screens share a tag, the firs
 
 Screen enter/leave is **off** unless you set `static inAnimation`, `outAnimation`, or `navigatingAnimation`. See [[Animations|docs/animations]].
 
-Screens stay mounted when you leave them (hide/show). Scroll is kept. Use `useScreenFocus` from [[Hooks|docs/hooks]] to fetch only while the screen is the active leaf.
+Screens stay mounted when you leave them (hide/show). Scroll is kept. Use `useScreenFocus` from [[Hooks|docs/hooks]] to fetch only while the screen is the active leaf. Module download is separate from mount: see [[Lazy loading|docs/lazy-loading]].
 
 ```javascript title:Root stack route — /login
 import { SwitchComponent } from 'switch-framework';

@@ -2,7 +2,7 @@
 
 All screens and UI components extend **SwitchComponent**. It provides shadow DOM, a render lifecycle, and `useEffect` for reactive updates. No `customElements.define` needed – use `registerComponents([...])` in your layout and the framework auto-registers classes with a static `tag`.
 
-**Built-in components:** [[Button|docs/components/button]] (`Pressable` / `<sw-pressable>` + slot; `SwButton` pill) and [[Input|docs/components/input]] (`class Input`, tag `<sw-input>`, `.sw-input-field`) — `import { Pressable, SwButton, Input } from 'switch-framework'`, extend like FlatList. Host [[event props|docs/data-flow/events]] are on every `SwitchComponent`. [[FlatList|docs/components/flatlist]] for row lists, [[ScrollView|docs/components/scrollview]] for a viewport that can host masonry or mixed content without remounting on load-more, [[Modal|docs/components/modal]] for overlays. Nest a Modal tag anywhere — the framework lifts it onto the `.popups` layer so it paints on top.
+**Built-in components:** [[Button|docs/components/button]] (`Pressable` / `<sw-pressable>` with slot or `children`; subclasses override `render()`; `SwButton` pill) and [[Input|docs/components/input]] (`class Input`, tag `<sw-input>`, `.sw-input-field`) — `import { Pressable, SwButton, Input } from 'switch-framework'`, extend like FlatList. Host [[event props|docs/data-flow/events]] are on every `SwitchComponent`. [[Lazy loading|docs/lazy-loading]] uses `<sw-lazy>` so a late module does not remount the rest of the page. [[FlatList|docs/components/flatlist]] for row lists, [[ScrollView|docs/components/scrollview]] for a viewport that can host masonry or mixed content without remounting on load-more, [[Modal|docs/components/modal]] for overlays. Nest a Modal tag anywhere — the framework lifts it onto the `.popups` layer so it paints on top.
 
 ### Writing a component
 
@@ -33,7 +33,7 @@ export class MyButton extends SwitchComponent {
 Use `createState(identifier, initialValue)` to create shared state. Use `static { this.useState('key'); }` in your component to subscribe to state changes for automatic re-rendering. No manual unsubscribe needed.
 
 ```javascript title:Reactive component with useState
-import { SwitchComponent, createState, getState, updateState } from 'switch-framework';
+import { SwitchComponent, Pressable, createProps, createState, getState, updateState } from 'switch-framework';
 
 createState('my-counter', 0);
 
@@ -41,15 +41,12 @@ export class Counter extends SwitchComponent {
   static tag = 'sw-counter';
   static { this.useState('my-counter'); }
 
-  onMount() {
-    this.listener('#inc', 'click', () => {
-      updateState('my-counter', (n) => (n ?? 0) + 1);
-    });
-  }
-
   render() {
     const count = getState('my-counter') ?? 0;
-    return `<button id="inc">Count: ${count}</button>`;
+    return `<sw-pressable data="${createProps({
+      title: `Count: ${count}`,
+      onClick: () => updateState('my-counter', (n) => (n ?? 0) + 1)
+    })}"></sw-pressable>`;
   }
 }
 ```

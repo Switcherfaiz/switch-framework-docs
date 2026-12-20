@@ -49,46 +49,71 @@ export class SwIndexScreen extends SwitchComponent {
   }
 
   counterCode() {
-    return `import { SwitchComponent, useShared, useState } from 'switch-framework';
+    return `import { SwitchComponent, Pressable, createProps, useShared, useState } from 'switch-framework';
+
+const pill = (background) => \`
+  .sw-pressable {
+    padding: 12px 22px;
+    font-size: 15px;
+    border-radius: 999px;
+    font-weight: 650;
+    background: \${background};
+    color: #fff;
+  }
+\`;
 
 export class Counter extends SwitchComponent {
   static tag = 'sw-counter';
 
-  onMount() {
-    this.listener('#inc', 'click', () => this._setCount((n) => n + 1));
-    this.listener('#pulse', 'click', () => {
-      this._setTotal((t) => t + 1);
-      requestAnimationFrame(() => {
-        const btn = this.select('#pulse');
-        if (!btn) return;
-        if (typeof btn.animate === 'function') {
-          btn.animate(
-            [
-              { transform: 'scale(1)' },
-              { transform: 'scale(1.12)' },
-              { transform: 'scale(1)' }
-            ],
-            { duration: 280, easing: 'cubic-bezier(0.34, 1.4, 0.64, 1)' }
-          );
-          return;
-        }
-        btn.classList.remove('bump');
-        void btn.offsetWidth;
-        btn.classList.add('bump');
-      });
-    });
+  pulse(which) {
+    this._pulse = which;
+  }
+
+  bump() {
+    const which = this._pulse;
+    this._pulse = '';
+    if (!which) return;
+    const host = this.select(\`sw-pressable.\${which}\`);
+    const node = host?.shadowRoot?.querySelector('.sw-pressable') || host;
+    if (!node) return;
+    if (typeof node.animate === 'function') {
+      node.animate(
+        [{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }],
+        { duration: 280, easing: 'ease-out' }
+      );
+      return;
+    }
+    node.classList.remove('bump');
+    void node.offsetWidth;
+    node.classList.add('bump');
+  }
+
+  onUpdate() {
+    this.bump();
   }
 
   render() {
     const [total, setTotal] = useShared('total-clicks', 0);
     const [count, setCount] = useState(0);
-    this._setTotal = setTotal;
-    this._setCount = setCount;
 
     return \`
       <div class="row">
-        <button id="inc" type="button">Count: \${count}</button>
-        <button id="pulse" type="button">Shared: \${total}</button>
+        <sw-pressable class="count" data="\${createProps({
+          title: \`Count: \${count}\`,
+          onClick: () => {
+            this.pulse('count');
+            setCount((n) => n + 1);
+          },
+          styleSheet: pill('#4f46e5')
+        })}"></sw-pressable>
+        <sw-pressable class="shared" data="\${createProps({
+          title: \`Shared: \${total}\`,
+          onClick: () => {
+            this.pulse('shared');
+            setTotal((t) => t + 1);
+          },
+          styleSheet: pill('#0f766e')
+        })}"></sw-pressable>
       </div>
     \`;
   }
@@ -104,23 +129,6 @@ export class Counter extends SwitchComponent {
         font-family: var(--font);
       }
       .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-      #inc, #pulse {
-        padding: 12px 22px;
-        font-size: 15px;
-        border: none;
-        border-radius: 999px;
-        cursor: pointer;
-        font-weight: 650;
-        font-family: inherit;
-        transition: transform 0.18s ease;
-      }
-      #inc { background: #4f46e5; color: #fff; }
-      #pulse { background: #0f766e; color: #fff; }
-      #pulse.bump { animation: pulse-bump 0.28s cubic-bezier(0.34, 1.4, 0.64, 1); }
-      @keyframes pulse-bump {
-        0%, 100% { transform: scale(1); }
-        45% { transform: scale(1.12); }
-      }
     </style>\`;
   }
 }`;

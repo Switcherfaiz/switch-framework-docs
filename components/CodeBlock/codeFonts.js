@@ -81,7 +81,7 @@ export function ensureCodeAssetsInHead() {
     const link = document.createElement('link');
     link.id = 'sw-code-font-css';
     link.rel = 'stylesheet';
-    link.href = 'https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap';
+    link.href = '/assets/fonts/fira-code.css';
     document.head.appendChild(link);
   }
   if (!document.getElementById('sw-code-font-vars')) {

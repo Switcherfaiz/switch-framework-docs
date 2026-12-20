@@ -6,8 +6,21 @@ export class DocsParamsTable extends SwitchComponent {
 
   getData() {
     const props = this.getProps();
-    if (!props || (props.headers == null && props.rows == null)) return null;
-    return props;
+    if (!props) return null;
+    if (props.headers != null || props.rows != null) return props;
+    if (Array.isArray(props.params)) {
+      return {
+        title: props.title || '',
+        headers: ['Name', 'Type', 'What it does'],
+        htmlColumns: [0],
+        rows: props.params.map((row) => [
+          `<code>${this.escapeHtml(row.name ?? '')}</code>`,
+          String(row.type ?? ''),
+          String(row.description ?? '')
+        ])
+      };
+    }
+    return null;
   }
 
   escapeHtml(text) {
@@ -49,7 +62,12 @@ export class DocsParamsTable extends SwitchComponent {
             .join('')}</tbody>`
         : '';
 
+    const title = _data?.title
+      ? `<p class="table-title">${this.escapeHtml(_data.title)}</p>`
+      : '';
+
     return `
+      ${title}
       <div class="table-wrap">
         <table class="params-table">
           ${thead}
@@ -66,6 +84,13 @@ export class DocsParamsTable extends SwitchComponent {
           display: block;
           width: 100%;
           margin: 28px 0;
+        }
+
+        .table-title {
+          margin: 0 0 10px;
+          font-size: 13px;
+          font-weight: 700;
+          color: var(--main_text);
         }
 
         .table-wrap {

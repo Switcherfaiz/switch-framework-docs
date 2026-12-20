@@ -31,21 +31,18 @@ static async init({ globalStates, renderSplashscreen }) {
 When your component uses state and should fully re-render when it changes, call `this.useState('counter')` inside `static {}`. Only the state key – no callback. Use `getState('counter')` in `render()` and your methods.
 
 ```javascript title:Component with useState in static – full re-render
-import { SwitchComponent, getState, updateState } from 'switch-framework';
+import { SwitchComponent, Pressable, createProps, getState, updateState } from 'switch-framework';
 
 export class Counter extends SwitchComponent {
   static tag = 'sw-counter';
   static { this.useState('counter'); }
 
-  onMount() {
-    this.listener('#inc', 'click', () => {
-      updateState('counter', (n) => (n ?? 0) + 1);
-    });
-  }
-
   render() {
     const count = getState('counter') ?? 0;
-    return `<button id="inc">Count: ${count}</button>`;
+    return `<sw-pressable data="${createProps({
+      title: `Count: ${count}`,
+      onClick: () => updateState('counter', (n) => (n ?? 0) + 1)
+    })}"></sw-pressable>`;
   }
 }
 ```

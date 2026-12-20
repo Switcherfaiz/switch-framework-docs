@@ -38,6 +38,22 @@ app.initServer((server) => {
     res.redirect(301, '/docs/introduction');
   });
 
+  const previewModules = new Map();
+  server.post('/preview-store', (req, res) => {
+    const code = String(req.body?.code || '');
+    if (!code.trim()) return res.status(400).json({ error: 'No code provided' });
+    const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    previewModules.set(id, code);
+    setTimeout(() => previewModules.delete(id), 5 * 60 * 1000);
+    return res.json({ id });
+  });
+  server.get('/preview-store/:id.js', (req, res) => {
+    const code = previewModules.get(req.params.id);
+    if (!code) return res.status(404).type('text/plain').send('Preview module expired');
+    res.set('Cache-Control', 'no-store');
+    return res.type('application/javascript; charset=utf-8').send(code);
+  });
+
   const codeHighlighter = require('./routes/codeHighlighter.js');
   server.use('/codehighlighter', codeHighlighter);
 
