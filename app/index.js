@@ -51,84 +51,38 @@ export class SwIndexScreen extends SwitchComponent {
   counterCode() {
     return `import { SwitchComponent, Pressable, createProps, useShared, useState } from 'switch-framework';
 
-const pill = (background) => \`
-  .sw-pressable {
-    padding: 12px 22px;
-    font-size: 15px;
-    border-radius: 999px;
-    font-weight: 650;
-    background: \${background};
-    color: #fff;
-  }
-\`;
+const pill = (bg) => \`.sw-pressable{padding:12px 22px;font-size:15px;border-radius:999px;background:\${bg};color:#fff;font-weight:650}\`;
 
 export class Counter extends SwitchComponent {
   static tag = 'sw-counter';
 
-  pulse(which) {
-    this._pulse = which;
-  }
-
-  bump() {
-    const which = this._pulse;
-    this._pulse = '';
-    if (!which) return;
-    const host = this.select(\`sw-pressable.\${which}\`);
-    const node = host?.shadowRoot?.querySelector('.sw-pressable') || host;
-    if (!node) return;
-    if (typeof node.animate === 'function') {
-      node.animate(
-        [{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }],
-        { duration: 280, easing: 'ease-out' }
-      );
-      return;
-    }
-    node.classList.remove('bump');
-    void node.offsetWidth;
-    node.classList.add('bump');
-  }
-
-  onUpdate() {
-    this.bump();
+  pulse(name) {
+    this.select(\`sw-pressable.\${name}\`)?.animate(
+      [{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }],
+      { duration: 280, easing: 'ease-out' }
+    );
   }
 
   render() {
-    const [total, setTotal] = useShared('total-clicks', 0);
     const [count, setCount] = useState(0);
-
+    const [total, setTotal] = useShared('total-clicks', 0);
     return \`
-      <div class="row">
-        <sw-pressable class="count" data="\${createProps({
-          title: \`Count: \${count}\`,
-          onClick: () => {
-            this.pulse('count');
-            setCount((n) => n + 1);
-          },
-          styleSheet: pill('#4f46e5')
-        })}"></sw-pressable>
-        <sw-pressable class="shared" data="\${createProps({
-          title: \`Shared: \${total}\`,
-          onClick: () => {
-            this.pulse('shared');
-            setTotal((t) => t + 1);
-          },
-          styleSheet: pill('#0f766e')
-        })}"></sw-pressable>
-      </div>
+      <sw-pressable class="count" data="\${createProps({
+        title: \`Count: \${count}\`,
+        onClick: () => { setCount((n) => n + 1); this.pulse('count'); },
+        styleSheet: pill('#4f46e5')
+      })}"></sw-pressable>
+      <sw-pressable class="shared" data="\${createProps({
+        title: \`Shared: \${total}\`,
+        onClick: () => { setTotal((t) => t + 1); this.pulse('shared'); },
+        styleSheet: pill('#0f766e')
+      })}"></sw-pressable>
     \`;
   }
 
   styleSheet() {
     return \`<style>
-      :host {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        min-height: 120px;
-        font-family: var(--font);
-      }
-      .row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+      :host { display:flex; gap:10px; align-items:center; justify-content:center; min-height:120px; }
     </style>\`;
   }
 }`;
